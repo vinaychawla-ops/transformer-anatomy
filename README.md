@@ -4,6 +4,8 @@ An interactive, isometric explainer for step-up and step-down transformers,
 in the spirit of the [Anatomy](https://github.com/wheresryan22/anatomy) agent
 skill. All artwork and code here are original.
 
+**Live:** https://chawlavinay--transformer-anatomy-serve.us-east.modal.run/
+
 **Fig. 1 — Inside a transformer.** The electric side (primary and secondary
 coils) and the magnetic side (changing flux Φ in a laminated iron core), with
 live controls for turns, input voltage, and power:
@@ -45,7 +47,7 @@ No build step and no dependencies. Either:
 | `tests/model.test.mjs` | Node tests for the model |
 | `tests/screenshot.py` | Optional Playwright browser check + screenshot |
 | `screenshot.png` | Verified desktop render |
-| `modal_app.py` | Modal hosting (prepared; deploy after local validation) |
+| `modal_app.py` | Modal hosting (`transformer-anatomy` app, `serve` function) |
 
 ## Tests
 
@@ -55,7 +57,10 @@ node --check app.js
 node --check model.js
 ```
 
-## Host on Modal (after validation)
+## Host on Modal
+
+Deployed as Modal app `transformer-anatomy`, function `serve`.
+To redeploy after a change:
 
 ```powershell
 pip install modal
