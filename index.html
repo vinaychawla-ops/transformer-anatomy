@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformer Anatomy — From Power Station to Plug</title>
+  <meta name="description" content="An interactive isometric explainer for step-up and step-down transformers: the electric side, the magnetic side, and the journey from power station to plug.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="kicker">ANATOMY · INTERACTIVE FIGURE</p>
+      <h1>Step-up &amp; step-down transformers</h1>
+    </div>
+    <p class="top-note">Hover or tap to move the power.<br>Click a stage to send it again.</p>
+  </header>
+
+  <main>
+    <!-- ================= FIG 1 ================= -->
+    <section class="card" aria-labelledby="fig1-title">
+      <div class="card-head">
+        <span class="fig">Fig. 1</span>
+        <h2 id="fig1-title">Inside a transformer</h2>
+        <span class="head-note">THE ELECTRIC SIDE · THE MAGNETIC SIDE</span>
+      </div>
+
+      <div class="fig1-grid">
+        <div class="stage-wrap">
+          <svg id="coreSvg" viewBox="0 0 760 520" role="img"
+               aria-label="Cutaway of a transformer: primary coil on the left limb of a laminated iron core, secondary coil on the right limb, magnetic flux circulating in the core.">
+            <defs>
+              <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a3f47"/><stop offset=".55" stop-color="#23262c"/><stop offset="1" stop-color="#14161a"/>
+              </linearGradient>
+              <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8a4b1f"/><stop offset=".45" stop-color="#e08a3c"/><stop offset="1" stop-color="#7a3f18"/>
+              </linearGradient>
+              <linearGradient id="copper2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#6e5a1e"/><stop offset=".45" stop-color="#d9b84a"/><stop offset="1" stop-color="#5f4d18"/>
+              </linearGradient>
+              <marker id="arrowFlux" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#7dd3fc"/>
+              </marker>
+            </defs>
+
+            <!-- base plinth, isometric -->
+            <polygon points="90,430 660,430 712,464 142,464" fill="#101216" stroke="#2c3038"/>
+            <polygon points="90,430 142,464 142,478 90,444" fill="#0b0c0f" stroke="#23262d"/>
+            <polygon points="142,464 712,464 712,478 142,478" fill="#08090b" stroke="#23262d"/>
+
+            <!-- laminated iron core (frame) -->
+            <g id="core">
+              <path d="M250 92 H510 V430 H250 Z M322 164 H438 V358 H322 Z"
+                    fill="url(#coreGrad)" fill-rule="evenodd" stroke="#565d68" stroke-width="1.5"/>
+              <!-- lamination lines -->
+              <g stroke="#454b55" stroke-width="1" opacity=".55">
+                <path d="M262 92 V430 M274 92 V430 M286 92 V430 M298 92 V430 M310 92 V430"/>
+                <path d="M450 92 V430 M462 92 V430 M474 92 V430 M486 92 V430 M498 92 V430"/>
+                <path d="M250 104 H510 M250 116 H510 M250 128 H510 M250 140 H510 M250 152 H510"/>
+                <path d="M250 370 H510 M250 382 H510 M250 394 H510 M250 406 H510 M250 418 H510"/>
+              </g>
+              <!-- depth edge -->
+              <path d="M510 92 L540 72 V410 L510 430 M250 92 L280 72 H540" fill="none" stroke="#3c424c" stroke-width="1.5"/>
+              <path d="M510 92 L540 72 L540 410 L510 430 Z" fill="#191b20" stroke="#333842"/>
+              <path d="M250 92 L280 72 H540 L510 92 Z" fill="#2b2f36" stroke="#3c424c"/>
+            </g>
+
+            <!-- magnetic flux loop -->
+            <path id="fluxPath" d="M286 128 H474 V394 H286 Z" fill="none"
+                  stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 9" opacity=".9" class="flux"/>
+            <circle id="fluxDot" r="5" fill="#bae6fd"/>
+
+            <!-- coils are drawn by app.js -->
+            <g id="primaryCoil"></g>
+            <g id="secondaryCoil"></g>
+            <text x="380" y="242" class="svg-label flux-label" text-anchor="middle">changing</text>
+            <text x="380" y="262" class="svg-label flux-label" text-anchor="middle">magnetic</text>
+            <text x="380" y="282" class="svg-label flux-label" text-anchor="middle">flux Φ</text>
+            <text x="380" y="306" class="svg-small" text-anchor="middle">iron core</text>
+
+
+            <!-- terminals -->
+            <g stroke="#cbd5e1" stroke-width="2">
+              <path d="M228 150 H150 M228 372 H150"/>
+              <path d="M532 150 H610 M532 372 H610"/>
+            </g>
+            <g fill="#e2e8f0">
+              <circle cx="150" cy="150" r="5"/><circle cx="150" cy="372" r="5"/>
+              <circle cx="610" cy="150" r="5"/><circle cx="610" cy="372" r="5"/>
+            </g>
+
+            <!-- AC waveforms -->
+            <path id="waveIn" d="" fill="none" stroke="#fb923c" stroke-width="2.5"/>
+            <path id="waveOut" d="" fill="none" stroke="#facc15" stroke-width="2.5"/>
+
+            <text x="150" y="118" class="svg-title" text-anchor="middle">PRIMARY</text>
+            <text x="150" y="136" class="svg-small" text-anchor="middle">electric side · in</text>
+            <text id="vpLabel" x="150" y="412" class="svg-value" text-anchor="middle">230 V AC</text>
+            <text id="npLabel" x="150" y="434" class="svg-small" text-anchor="middle">Np = 100 turns</text>
+
+            <text x="610" y="118" class="svg-title" text-anchor="middle">SECONDARY</text>
+            <text x="610" y="136" class="svg-small" text-anchor="middle">electric side · out</text>
+            <text id="vsLabel" x="610" y="412" class="svg-value gold" text-anchor="middle">460 V AC</text>
+            <text id="nsLabel" x="610" y="434" class="svg-small" text-anchor="middle">Ns = 200 turns</text>
+          </svg>
+          <p class="caption">No wire joins the two coils. Energy crosses by magnetism alone.
+             Alternating current makes the flux grow, shrink, and reverse — that change is what induces the second voltage.</p>
+        </div>
+
+        <aside class="panel">
+          <div class="presets" role="group" aria-label="Presets">
+            <button type="button" data-preset="up">Step-up<br><span>20 kV → 400 kV</span></button>
+            <button type="button" data-preset="down">Step-down<br><span>11 kV → 230 V</span></button>
+            <button type="button" data-preset="demo" class="active">Bench demo<br><span>230 V → 460 V</span></button>
+          </div>
+
+          <label>Primary turns <output id="npOut">100</output>
+            <input id="np" type="range" min="10" max="500" step="1" value="100"></label>
+          <label>Secondary turns <output id="nsOut">200</output>
+            <input id="ns" type="range" min="10" max="1000" step="1" value="200"></label>
+          <label>Input voltage Vp <output id="vpOut">230 V</output>
+            <input id="vp" type="range" min="12" max="20000" step="1" value="230"></label>
+          <label>Power transferred <output id="pOut">1.0 kW</output>
+            <input id="power" type="range" min="100" max="100000" step="100" value="1000"></label>
+
+          <div class="verdict" id="verdict">STEP-UP ×2.00</div>
+
+          <dl class="readout">
+            <div><dt>Vs = Vp × Ns/Np</dt><dd id="vsOut">460 V</dd></div>
+            <div><dt>Ip = P / Vp</dt><dd id="ipOut">4.35 A</dd></div>
+            <div><dt>Is = P / Vs</dt><dd id="isOut">2.17 A</dd></div>
+            <div><dt>Turns ratio Ns : Np</dt><dd id="ratioOut">2.00 : 1</dd></div>
+          </dl>
+
+          <div class="formula">
+            <p><strong>Voltage follows turns</strong><br>Vs / Vp = Ns / Np</p>
+            <p><strong>Power is (nearly) kept</strong><br>Vp × Ip ≈ Vs × Is</p>
+            <p class="fine">So voltage up means current down, in the same ratio.
+               A real transformer loses a little power as heat in the coils and core — good ones are 98–99% efficient.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FIG 2 ================= -->
+    <section class="card" aria-labelledby="fig2-title">
+      <div class="card-head">
+        <span class="fig">Fig. 2</span>
+        <h2 id="fig2-title">From power station to plug</h2>
+        <span class="head-note">HOVER TO MOVE THE POWER · CLICK TO SEND IT AGAIN</span>
+      </div>
+
+      <div class="journey-wrap">
+        <svg id="journeySvg" viewBox="40 88 1200 432" role="img"
+             aria-label="Isometric journey of electricity: power station at 20 kilovolts, stepped up to 400 kilovolts on pylons, then stepped down through 132, 33 and 11 kilovolts to 230 volts at a house.">
+          <defs>
+            <linearGradient id="slab" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1b1e24"/><stop offset="1" stop-color="#0d0f12"/>
+            </linearGradient>
+          </defs>
+
+          <!-- isometric slab -->
+          <polygon points="60,352 250,238 1140,238 1252,352 1062,472 172,472" fill="url(#slab)" stroke="#343a44" stroke-width="1.5"/>
+          <polygon points="172,472 1062,472 1252,352 1252,374 1062,494 172,494" fill="#08090b" stroke="#262b33"/>
+          <polygon points="60,352 172,472 172,494 60,374" fill="#0b0c0f" stroke="#262b33"/>
+
+          <!-- power path (pulse travels on this) -->
+          <path id="powerPath" d="M215 300 L360 268 L520 232 L700 205 L880 250 L1015 300 L1105 345"
+                fill="none" stroke="#facc15" stroke-width="1.6" stroke-dasharray="3 7" opacity=".55"/>
+          <circle id="pulse" r="6" fill="#fde68a"/>
+          <circle id="pulseGlow" r="15" fill="#facc15" opacity=".18"/>
+
+          <g id="scene"></g>
+          <g id="stageLabels"></g>
+        </svg>
+
+        <div class="stage-bar" id="stageBar" role="tablist" aria-label="Journey stages"></div>
+
+        <div class="journey-readout" aria-live="polite">
+          <div>
+            <p class="jr-stage" id="jrStage">TRANSMISSION PYLONS · 400 kV</p>
+            <p class="jr-chain" id="jrChain">20 kV › <strong>400 kV</strong> › 132 kV › 33 kV › 11 kV › 230 V</p>
+            <p class="jr-note" id="jrNote">Same power, current = 0.05 × generator current. Heat loss falls to 1/400.</p>
+          </div>
+          <button type="button" id="sendAgain" class="send">Send the power again ↻</button>
+        </div>
+      </div>
+
+      <div class="why">
+        <article>
+          <h3>Why step up at all?</h3>
+          <p>Wires waste power as heat: <strong>P<sub>loss</sub> = I²R</strong>. Raise the voltage 20× and the
+             current for the same power falls 20×. The loss falls <strong>400×</strong>. That is why the long
+             journey is done at 400 kV, not at 230 V.</p>
+        </article>
+        <article>
+          <h3>Why step down in stages?</h3>
+          <p>400 kV is efficient but dangerous and hard to insulate. Each substation trades voltage for
+             safety as the power nears people: 132 kV across a region, 33 kV and 11 kV across a town,
+             then a pole transformer gives the house its 230 V.</p>
+        </article>
+        <article>
+          <h3>Why AC won</h3>
+          <p>A transformer needs a <em>changing</em> flux. Steady DC makes a steady flux and induces
+             nothing. AC reverses 50 times a second (50 Hz), so voltage can be changed cheaply,
+             with no moving parts. That decided the grid.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>Voltages follow the chain in the reference figure (20 → 400 → 132 → 33 → 11 kV → 230 V).
+         Currents compare the same power at each stage; in a real network the power splits to many homes on the way.
+         Original artwork and code — inspired by the <em>Anatomy</em> agent skill, not copied from it.</p>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
